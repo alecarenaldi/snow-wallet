@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>SNOW WALLET — Download for Android (V1.0.1)</title>
+    <meta name="description" content="Download SNOW WALLET V1.0.1 for Android. Self-custody crypto wallet: 22 chains, live prices, dApps, Rewards and Airdrop points." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SNOW WALLET" />
+    <meta property="og:title" content="SNOW WALLET — Download for Android (V1.0.1)" />
+    <meta property="og:description" content="Self-custody crypto wallet for Android. 22 chains, live prices, dApps, Rewards and Airdrop points." />
+    <meta property="og:url" content="https://snow-wallet-download.vercel.app/" />
+    <meta property="og:image" content="https://snow-wallet-download.vercel.app/logo.png" />
+    <link rel="icon" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root { --navy: #010d16; --navy2: #0b3556; --card: #0a2233; --cyan: #00cdf5; --text: #eaf6ff; --muted: #9db8cc; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--navy); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+      .wrap { max-width: 560px; margin: 0 auto; padding: 0 20px 48px; }
+
+      /* ---------- HERO ---------- */
+      .hero { position: relative; padding: 44px 0 8px; overflow: visible; }
+      .hero::before { content: ""; position: absolute; inset: -60px -80px auto; height: 420px; background: radial-gradient(ellipse 60% 50% at 70% 30%, rgba(0,205,245,.28), transparent 70%), radial-gradient(ellipse 50% 40% at 15% 75%, rgba(0,205,245,.16), transparent 70%); pointer-events: none; }
+      .hero h1 { position: relative; font-size: 42px; line-height: 1.08; font-weight: 900; letter-spacing: .01em; text-transform: uppercase; }
+      .hero h1 .cy { color: var(--cyan); }
+      .hero .sub { position: relative; margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 340px; }
+      .hero .sub b { color: var(--text); }
+
+      .stage { position: relative; margin-top: 26px; display: flex; justify-content: center; min-height: 520px; }
+      .rings { position: absolute; left: 50%; top: 47%; width: 640px; height: 640px; transform: translate(-50%, -50%); pointer-events: none; z-index: 0; }
+      .fan { position: relative; width: 340px; height: 500px; z-index: 1; }
+      .phone { position: absolute; top: 0; width: 196px; height: 404px; border-radius: 36px; background: #000; border: 3px solid #2a2f36; box-shadow: 0 0 0 2px #10161d, 0 30px 60px rgba(0,0,0,.7); overflow: hidden; }
+      .phone.p1 { left: 0; transform: perspective(1100px) rotateY(16deg) rotateZ(-9deg); filter: brightness(.72); z-index: 1; }
+      .phone.p2 { left: 62px; transform: perspective(1100px) rotateY(8deg) rotateZ(-5deg); filter: brightness(.85); z-index: 2; }
+      .phone.p3 { left: 124px; transform: perspective(1100px) rotateY(-7deg) rotateZ(2deg); box-shadow: 0 0 0 2px #10161d, 0 30px 60px rgba(0,0,0,.7), 0 0 90px rgba(0,205,245,.22); z-index: 3; }
+      .screen { height: 100%; display: flex; flex-direction: column; background: linear-gradient(180deg, #04101d 0%, #061a2c 60%, #04101d 100%); color: #eaf6ff; padding: 12px 12px 16px; text-align: center; }
+      .status { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 600; color: #cfe6f5; }
+      .brand { display: flex; align-items: center; gap: 6px; margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+      .brand img { width: 20px; height: 20px; }
+      .bolt { flex: 1; display: flex; align-items: center; justify-content: center; }
+      .bolt img { width: 108px; height: 108px; filter: drop-shadow(0 0 18px rgba(0,205,245,.55)); }
+      .welcome { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+      .welcome-sub { margin-top: 8px; font-size: 11px; line-height: 1.5; color: #9db8cc; }
+      .btn-create { margin-top: 16px; background: #00cdf5; color: #04263f; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 11px 0; }
+      .btn-have { margin-top: 8px; background: rgba(255,255,255,.08); color: #eaf6ff; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 11px 0; }
+
+      /* ---------- DOWNLOAD ---------- */
+      .dl { display: block; margin-top: 26px; background: var(--cyan); color: #04263f; font-size: 19px; font-weight: 800; text-decoration: none; border-radius: 16px; padding: 18px 20px; text-align: center; box-shadow: 0 8px 28px rgba(0,205,245,.35); }
+      .dl small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; opacity: .75; }
+      .dl:active { transform: scale(.98); }
+      .ver { display: block; margin-top: 12px; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--cyan); }
+      .note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; text-align: center; }
+
+      .steps { margin-top: 32px; text-align: left; background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 20px; }
+      .steps h2 { font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
+      .steps ol { list-style: none; counter-reset: s; }
+      .steps li { counter-increment: s; font-size: 15px; line-height: 1.5; padding: 8px 0 8px 36px; position: relative; }
+      .steps li::before { content: counter(s); position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--cyan); color: #04263f; font-size: 13px; font-weight: 800; line-height: 24px; text-align: center; }
+      .feats { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+      .feat { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.45; }
+      .feat b { display: block; font-size: 14px; margin-bottom: 3px; }
+      .feat span { color: var(--muted); font-size: 13px; }
+      .social { margin-top: 28px; display: flex; gap: 10px; justify-content: center; }
+      .social a { flex: 1; max-width: 220px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 15px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 12px 8px; text-align: center; }
+      .social a small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      footer { margin-top: 36px; font-size: 12px; line-height: 1.6; color: var(--muted); text-align: center; }
+      footer a { color: var(--cyan); text-decoration: none; }
+      @media (min-width: 700px) {
+        .wrap { max-width: 860px; }
+        .hero h1 { font-size: 56px; }
+        .hero { display: grid; grid-template-columns: 1fr 340px; column-gap: 24px; align-items: center; }
+        .hero .sub { max-width: 420px; }
+        .stage { margin-top: 0; min-height: 540px; }
+        .dl-wrap { max-width: 560px; margin: 0 auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <h1>Your secured<br />wallet<br /><span class="cy">for your cryptos</span></h1>
+          <p class="sub"><b>SNOW WALLET</b> — self-custody wallet. Your seed never leaves your phone. 22 chains, live prices, dApps and Airdrop points.</p>
+        </div>
+        <div class="stage">
+          <svg class="rings" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+            <circle cx="320" cy="320" r="120" stroke="#00cdf5" stroke-opacity=".30" />
+            <circle cx="320" cy="320" r="172" stroke="#00cdf5" stroke-opacity=".22" />
+            <circle cx="320" cy="320" r="224" stroke="#00cdf5" stroke-opacity=".16" />
+            <circle cx="320" cy="320" r="276" stroke="#00cdf5" stroke-opacity=".11" />
+            <circle cx="320" cy="320" r="318" stroke="#00cdf5" stroke-opacity=".07" />
+          </svg>
+          <div class="fan">
+            <div class="phone p1">
+              <div class="screen">
+                <div class="status"><span>9:41</span><svg width="42" height="12" viewBox="0 0 42 12" fill="#cfe6f5" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4" y="5" width="3" height="7" rx="1"/><rect x="8" y="3" width="3" height="9" rx="1"/><rect x="12" y="1" width="3" height="11" rx="1"/><rect x="22" y="2" width="14" height="8" rx="2.5" fill="none" stroke="#cfe6f5"/><rect x="24" y="4" width="9" height="4" rx="1"/><rect x="37" y="4.5" width="2" height="3" rx="1"/></svg></div>
+                <div class="brand"><img src="logo.png" alt="" /><span>SNOW WALLET</span></div>
+                <div class="bolt"><img src="logo.png" alt="SNOW WALLET" /></div>
+                <p class="welcome">Welcome to SNOW Wallet</p>
+                <p class="welcome-sub">Create an SNOW account or log in if you already have wallet.</p>
+                <div class="btn-create">Create new wallet</div>
+                <div class="btn-have">I already have new wallet</div>
+              </div>
+            </div>
+            <div class="phone p2">
+              <div class="screen">
+                <div class="status"><span>9:41</span><svg width="42" height="12" viewBox="0 0 42 12" fill="#cfe6f5" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4" y="5" width="3" height="7" rx="1"/><rect x="8" y="3" width="3" height="9" rx="1"/><rect x="12" y="1" width="3" height="11" rx="1"/><rect x="22" y="2" width="14" height="8" rx="2.5" fill="none" stroke="#cfe6f5"/><rect x="24" y="4" width="9" height="4" rx="1"/><rect x="37" y="4.5" width="2" height="3" rx="1"/></svg></div>
+                <div class="brand"><img src="logo.png" alt="" /><span>SNOW WALLET</span></div>
+                <div class="bolt"><img src="logo.png" alt="SNOW WALLET" /></div>
+                <p class="welcome">Welcome to SNOW Wallet</p>
+                <p class="welcome-sub">Create an SNOW account or log in if you already have wallet.</p>
+                <div class="btn-create">Create new wallet</div>
+                <div class="btn-have">I already have new wallet</div>
+              </div>
+            </div>
+            <div class="phone p3">
+              <div class="screen">
+                <div class="status"><span>9:41</span><svg width="42" height="12" viewBox="0 0 42 12" fill="#cfe6f5" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4" y="5" width="3" height="7" rx="1"/><rect x="8" y="3" width="3" height="9" rx="1"/><rect x="12" y="1" width="3" height="11" rx="1"/><rect x="22" y="2" width="14" height="8" rx="2.5" fill="none" stroke="#cfe6f5"/><rect x="24" y="4" width="9" height="4" rx="1"/><rect x="37" y="4.5" width="2" height="3" rx="1"/></svg></div>
+                <div class="brand"><img src="logo.png" alt="" /><span>SNOW WALLET</span></div>
+                <div class="bolt"><img src="logo.png" alt="SNOW WALLET" /></div>
+                <p class="welcome">Welcome to SNOW Wallet</p>
+                <p class="welcome-sub">Create an SNOW account or log in if you already have wallet.</p>
+                <div class="btn-create">Create new wallet</div>
+                <div class="btn-have">I already have new wallet</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dl-wrap">
+        <a class="dl" href="/SNOW-WALLET-v1.0.1.apk" download>Download APK<small>V1.0.1 &nbsp;•&nbsp; 8.1 MB &nbsp;•&nbsp; Android 8+</small></a>
+        <span class="ver">SNOW WALLET &nbsp;•&nbsp; V1.0.1 &nbsp;•&nbsp; ANDROID</span>
+        <p class="note">Installs over previous versions — no uninstall needed.<br />Free. No account, no email, no phone number.</p>
+        <p class="note">If the button does nothing, open this page in Chrome — browsers inside WhatsApp or X can block APK downloads.</p>
+        <p class="note">Download fails or too slow? Try the mirror: <a href="https://raw.githubusercontent.com/alecarenaldi/snow-wallet/main/SNOW-WALLET-v1.0.1.apk">GitHub mirror (same file, 8.1 MB)</a></p>
+
+        <div class="steps">
+          <h2>How to install</h2>
+          <ol>
+            <li>Tap <b>Download APK</b> above.</li>
+            <li>When asked, allow <b>“Install unknown apps”</b> for your browser.</li>
+            <li>Open SNOW WALLET, create a new wallet or import your seed — then write your seed on paper.</li>
+          </ol>
+        </div>
+
+        <div class="feats">
+          <div class="feat"><b>22 chains</b><span>BSC, Ethereum, Solana and more — send &amp; receive for real.</span></div>
+          <div class="feat"><b>Live prices</b><span>Real-time prices, charts and trending tokens.</span></div>
+          <div class="feat"><b>Rewards — Airdrop Live</b><span>Earn points for check-ins and tasks, converted to SNOW.</span></div>
+          <div class="feat"><b>Access Pass</b><span>Mint the Pass NFT in-app and get 10,000 points.</span></div>
+        </div>
+
+        <div class="social">
+          <a href="https://x.com/SnowWallet_App" target="_blank" rel="noopener">Follow on X<small>@SnowWallet_App</small></a>
+          <a href="https://t.me/snow_wallet" target="_blank" rel="noopener">Join Telegram<small>t.me/snow_wallet</small></a>
+        </div>
+
+        <footer>
+          SNOW WALLET is self-custody: only you hold your seed. Test with a small amount first.<br />
+          SNOW WALLET V1.0.1
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
